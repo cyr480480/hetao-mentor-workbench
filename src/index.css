@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  /* 核桃暖琥珀品牌主色 + 冷静石板灰高密度工作台体系 */
+  --bg-app: #f5f6f8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f3f6;
+  --bg-muted: #e8ecf2;
+  --bg-sidebar: #fbfbfc;
+
+  --text-primary: #111827;
+  --text-secondary: #475467;
+  --text-muted: #667085;
+
+  --border-subtle: #e4e7ec;
+  --border-strong: #d0d5dd;
+
+  --accent-primary: #d97706;
+  --accent-primary-hover: #b45309;
+  --accent-soft: #fef3c7;
+  --accent-text: #92400e;
+
+  /* 语义风险灯级（确保 >= 4.5:1 对比度） */
+  --risk-red-bg: #fef2f2;
+  --risk-red-border: #fecaca;
+  --risk-red-text: #b91c1c;
+  --risk-red-dot: #dc2626;
+
+  --risk-yellow-bg: #fffbeb;
+  --risk-yellow-border: #fde68a;
+  --risk-yellow-text: #a16207;
+  --risk-yellow-dot: #d97706;
+
+  --risk-green-bg: #ecfdf3;
+  --risk-green-border: #a6f4c5;
+  --risk-green-text: #067647;
+  --risk-green-dot: #16a34a;
+
+  --risk-gray-bg: #f2f4f7;
+  --risk-gray-border: #e4e7ec;
+  --risk-gray-text: #475467;
+  --risk-gray-dot: #667085;
+
+  /* Emil Kowalski 精选动效曲线（绝不使用 ease-in） */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-drawer: -12px 0 36px rgba(15, 23, 42, 0.12);
+  --shadow-modal: 0 20px 50px rgba(15, 23, 42, 0.18);
+}
+
+[data-theme="dark"],
+.dark {
+  --bg-app: #0f141c;
+  --bg-surface: #161d27;
+  --bg-subtle: #1c2532;
+  --bg-muted: #243041;
+  --bg-sidebar: #121821;
+
+  --text-primary: #f2f4f7;
+  --text-secondary: #b7c2d0;
+  --text-muted: #8b99ad;
+
+  --border-subtle: #263142;
+  --border-strong: #37465c;
+
+  --accent-primary: #f59e0b;
+  --accent-primary-hover: #fbbf24;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --accent-text: #fcd34d;
+
+  --risk-red-bg: rgba(220, 38, 38, 0.14);
+  --risk-red-border: rgba(248, 113, 113, 0.35);
+  --risk-red-text: #fca5a5;
+  --risk-red-dot: #ef4444;
+
+  --risk-yellow-bg: rgba(217, 119, 6, 0.15);
+  --risk-yellow-border: rgba(251, 191, 36, 0.35);
+  --risk-yellow-text: #fcd34d;
+  --risk-yellow-dot: #f59e0b;
+
+  --risk-green-bg: rgba(22, 163, 74, 0.15);
+  --risk-green-border: rgba(74, 222, 128, 0.32);
+  --risk-green-text: #86efac;
+  --risk-green-dot: #22c55e;
+
+  --risk-gray-bg: rgba(148, 163, 184, 0.14);
+  --risk-gray-border: rgba(148, 163, 184, 0.28);
+  --risk-gray-text: #cbd5e1;
+  --risk-gray-dot: #94a3b8;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-drawer: -12px 0 40px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+html {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", "Hiragino Sans GB",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 高频按钮按压微反馈（140ms ease-out，不滥用 transition: all） */
+.pressable {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+  touch-action: manipulation;
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* 仅支持精确悬停设备触发 hover 反馈 */
+@media (hover: hover) and (pointer: fine) {
+  .hover-surface:hover {
+    background-color: var(--bg-subtle);
+  }
+}
+
+/* 右侧详情抽屉动画 */
+.drawer-panel {
+  transition: transform 220ms var(--ease-drawer), opacity 180ms var(--ease-out);
+  will-change: transform;
+}
+
+.drawer-panel[data-state="closed"] {
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.drawer-backdrop {
+  transition: opacity 180ms var(--ease-out), visibility 180ms var(--ease-out);
+}
+
+.drawer-backdrop[data-state="closed"] {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* 弹窗温和进出：绝不 scale(0) */
+.dialog-surface {
+  transition:
+    transform 180ms var(--ease-out),
+    opacity 160ms var(--ease-out);
+}
+
+.dialog-surface[data-starting-style],
+.dialog-surface[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* 键盘焦点清晰可见 */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* 自定义轻量滚动条 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable,
+  .drawer-panel,
+  .drawer-backdrop,
+  .dialog-surface {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
